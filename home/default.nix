@@ -13,6 +13,7 @@
 
   home.packages = with pkgs; [
     claude-code
+    comma
     curl
     file
     config.my.font.package
