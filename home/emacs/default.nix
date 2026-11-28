@@ -13,6 +13,7 @@
       epkgs.consult
       epkgs.corfu
       epkgs.envrc
+      epkgs.magit
       epkgs.marginalia
       epkgs.nix-ts-mode
       epkgs.orderless

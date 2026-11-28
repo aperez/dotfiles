@@ -70,6 +70,9 @@
   (corfu-history-mode)
   (corfu-popupinfo-mode))
 
+(use-package magit
+  :bind ("C-x g" . magit-status))
+
 ;; Languages: grammars come from Nix, language servers from each
 ;; project's devshell (via envrc), except Nix tooling which is global.
 (setopt treesit-enabled-modes t)
