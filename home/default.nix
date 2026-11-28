@@ -29,6 +29,11 @@
     defaultFonts.monospace = [ config.my.font.name ];
   };
 
+  xdg.userDirs = {
+    enable = true;
+    download = "${config.home.homeDirectory}/downloads";
+  };
+
   gtk = {
     enable = true;
     colorScheme = "dark";
