@@ -34,6 +34,7 @@ in
   programs.eza.enable = true;
   programs.ripgrep.enable = true;
   programs.htop.enable = true;
+  programs.jq.enable = true;
   programs.zoxide.enable = true;
 
   programs.fd = {
