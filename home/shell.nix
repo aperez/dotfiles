@@ -1,8 +1,14 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   fd = "fd --hidden --follow";
 in
 {
+  home.packages = with pkgs; [
+    comma
+    curl
+    file
+  ];
+
   programs.fish = {
     enable = true;
     interactiveShellInit = "set fish_greeting";
