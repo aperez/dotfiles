@@ -58,6 +58,25 @@
   (xref-show-xrefs-function #'consult-xref)
   (xref-show-definitions-function #'consult-xref))
 
+;; Languages: grammars come from Nix, language servers from each
+;; project's devshell (via envrc), except Nix tooling which is global.
+(setopt treesit-enabled-modes t)
+
+(use-package nix-ts-mode
+  :mode "\\.nix\\'")
+
+(use-package eglot
+  :hook (nix-ts-mode . eglot-ensure)
+  :bind (:map eglot-mode-map ("C-c f" . eglot-format-buffer))
+  :config
+  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
+  ;; nixd completes NixOS and home-manager options from this host's config.
+  (let ((host (format "(import %s).%s" my-dotfiles (system-name))))
+    (setq-default eglot-workspace-configuration
+                  `(:nixd (:formatting (:command ["nixfmt"])
+                           :options (:nixos (:expr ,(concat host ".options"))
+                                     :home-manager (:expr ,(concat host ".options.home-manager.users.type.getSubOptions []"))))))))
+
 (load-theme 'base16-default-dark t)
 
 (load (expand-file-name (system-name) user-emacs-directory) t)

@@ -15,6 +15,7 @@
     claude-code
     curl
     config.my.font.package
+    nixd
     nixfmt
     npins
     noto-fonts-cjk-sans

@@ -13,8 +13,9 @@
       epkgs.consult
       epkgs.envrc
       epkgs.marginalia
-      epkgs.nix-mode
+      epkgs.nix-ts-mode
       epkgs.orderless
+      epkgs.treesit-grammars.with-all-grammars
       epkgs.vertico
     ];
   };
@@ -33,5 +34,6 @@
     ;;; -*- lexical-binding: t -*-
 
     (push '(font . "${config.my.font.name}-${toString config.my.font.size}") default-frame-alist)
+    (defconst my-dotfiles "${config.my.dotfiles}")
   '';
 }
