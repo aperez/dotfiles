@@ -14,6 +14,7 @@
   home.packages = with pkgs; [
     claude-code
     curl
+    file
     config.my.font.package
     nixd
     nixfmt
