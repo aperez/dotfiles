@@ -29,6 +29,7 @@
 (pixel-scroll-precision-mode)
 (which-key-mode)
 (setq project-mode-line t)
+(setopt mode-line-collapse-minor-modes '(which-key-mode eldoc-mode))
 
 ;; Minibuffer completion
 (use-package vertico
