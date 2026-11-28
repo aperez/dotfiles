@@ -58,6 +58,17 @@
   (xref-show-xrefs-function #'consult-xref)
   (xref-show-definitions-function #'consult-xref))
 
+;; In-buffer completion popup
+(use-package corfu
+  :custom
+  (corfu-popupinfo-delay '(0.5 . 0.2))
+  ;; Emacs 30+ offers dictionary words in text modes
+  (text-mode-ispell-word-completion nil)
+  :init
+  (global-corfu-mode)
+  (corfu-history-mode)
+  (corfu-popupinfo-mode))
+
 ;; Languages: grammars come from Nix, language servers from each
 ;; project's devshell (via envrc), except Nix tooling which is global.
 (setopt treesit-enabled-modes t)

@@ -11,6 +11,7 @@
     extraPackages = epkgs: [
       epkgs.base16-theme
       epkgs.consult
+      epkgs.corfu
       epkgs.envrc
       epkgs.marginalia
       epkgs.nix-ts-mode
