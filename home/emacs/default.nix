@@ -10,8 +10,12 @@
     package = pkgs.emacs-pgtk;
     extraPackages = epkgs: [
       epkgs.base16-theme
+      epkgs.consult
       epkgs.envrc
+      epkgs.marginalia
       epkgs.nix-mode
+      epkgs.orderless
+      epkgs.vertico
     ];
   };
 
