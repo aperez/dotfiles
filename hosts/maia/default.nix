@@ -15,4 +15,6 @@
     modesetting.enable = true;
   };
   programs.sway.extraOptions = [ "--unsupported-gpu" ];
+
+  programs.steam.enable = true;
 }
