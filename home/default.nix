@@ -6,7 +6,7 @@
     ../modules/identity.nix
     ../modules/preferences.nix
     ./shell.nix
-    ./sway
+    ./sway.nix
     ./emacs
   ];
 
