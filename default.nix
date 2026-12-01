@@ -15,4 +15,5 @@ in
 {
   beastmode = nixos "beastmode";
   logris = nixos "logris";
+  maia = nixos "maia";
 }
