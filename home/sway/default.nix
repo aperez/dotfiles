@@ -12,6 +12,19 @@ let
   grim = lib.getExe pkgs.grim;
   slurp = lib.getExe pkgs.slurp;
   wl-copy = "${pkgs.wl-clipboard}/bin/wl-copy";
+  bar = pkgs.writeShellScript "sway-bar" ''
+    while true; do
+        datetime=$(date +'%Y-%m-%d %X')
+        capacity=""
+
+        if [ -f /sys/class/power_supply/BAT0/capacity ]; then
+            capacity="[$(cat /sys/class/power_supply/BAT0/capacity)%] "
+        fi
+
+        echo "$capacity$datetime"
+        sleep 1
+    done
+  '';
 in
 {
   home.packages = [
@@ -85,7 +98,7 @@ in
       bars = [
         {
           position = "bottom";
-          statusCommand = "${pkgs.writeShellScript "sway-bar" (builtins.readFile ./bar.sh)}";
+          statusCommand = "${bar}";
           fonts = {
             names = [ config.my.font.name ];
             size = 12.0;
