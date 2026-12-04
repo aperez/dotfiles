@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   imports = [
     ../common.nix
@@ -17,4 +17,6 @@
   programs.sway.extraOptions = [ "--unsupported-gpu" ];
 
   programs.steam.enable = true;
+
+  time.timeZone = lib.mkForce "Europe/Lisbon";
 }
