@@ -1,10 +1,15 @@
 { config, pkgs, ... }:
 let
+  sources = import ../npins;
   fd = "fd --hidden --follow";
 in
 {
+  imports = [ "${sources.nix-index-database}/home-manager-module.nix" ];
+
+  # comma bundled with a prebuilt nix-index database.
+  programs.nix-index-database.comma.enable = true;
+
   home.packages = with pkgs; [
-    comma
     curl
     file
   ];

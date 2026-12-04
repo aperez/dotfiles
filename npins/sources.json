@@ -13,6 +13,19 @@
       "url": "https://github.com/nix-community/home-manager/archive/782454e2b534532bf0dfbd23227cd9c98a7a7f28.tar.gz",
       "hash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw="
     },
+    "nix-index-database": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "nix-index-database"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+      "url": "https://github.com/nix-community/nix-index-database/archive/dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5.tar.gz",
+      "hash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4="
+    },
     "nixos-hardware": {
       "type": "Git",
       "repository": {
