@@ -13,7 +13,9 @@ in
   imports = [
     ../modules/identity.nix
     ../modules/preferences.nix
+    ../modules/disk-layout.nix
     "${sources.home-manager}/nixos"
+    "${sources.disko}/module.nix"
   ];
 
   networking.hostName = host;
