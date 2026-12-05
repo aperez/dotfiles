@@ -42,6 +42,5 @@
     ;;; -*- lexical-binding: t -*-
 
     (push '(font . "${config.my.font.name}-${toString config.my.font.size}") default-frame-alist)
-    (defconst my-dotfiles "${config.my.dotfiles}")
   '';
 }

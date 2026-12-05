@@ -89,12 +89,18 @@
   :bind (:map eglot-mode-map ("C-c f" . eglot-format-buffer))
   :config
   (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
-  ;; nixd completes NixOS and home-manager options from this host's config.
-  (let ((host (format "(import %s).%s" my-dotfiles (system-name))))
-    (setq-default eglot-workspace-configuration
-                  `(:nixd (:formatting (:command ["nixfmt"])
-                           :options (:nixos (:expr ,(concat host ".options"))
-                                     :home-manager (:expr ,(concat host ".options.home-manager.users.type.getSubOptions []"))))))))
+  ;; Option completion only in repos with hosts/<this host> (run at project root)
+  (setq-default eglot-workspace-configuration
+                (lambda (_server)
+                  (let ((fmt '(:command ["nixfmt"])))
+                    (if (file-exists-p (format "hosts/%s" (system-name)))
+                        (let ((host (format "(import %s).%s"
+                                            (directory-file-name (expand-file-name default-directory))
+                                            (system-name))))
+                          `(:nixd (:formatting ,fmt
+                                   :options (:nixos (:expr ,(concat host ".options"))
+                                             :home-manager (:expr ,(concat host ".options.home-manager.users.type.getSubOptions []"))))))
+                      `(:nixd (:formatting ,fmt)))))))
 
 (load-theme 'base16-default-dark t)
 
