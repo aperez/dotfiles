@@ -29,7 +29,7 @@ sudo nixos-enter --root /mnt -c 'passwd aperez'
 ## Usage
 
 ```
-sudo nixos-rebuild switch --file . --attr $(hostname)   # fish abbreviation: rebuild
+sudo nixos-rebuild switch --file . --attr $(hostname)   # fish function: rebuild
 npins update                                            # bump pins, then commit sources.json
 ```
 

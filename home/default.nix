@@ -5,7 +5,6 @@
   imports = [
     ../modules/identity.nix
     ../modules/preferences.nix
-    ./options.nix
     ./shell.nix
     ./sway
     ./emacs

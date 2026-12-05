@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 let
   sources = import ../npins;
   fd = "fd --hidden --follow";
@@ -29,8 +29,13 @@ in
       ll = "eza --group-directories-first --long --git --all --header";
       tree = "eza --tree";
     };
+    functions.rebuild = ''
+      # Current repo if it has hosts/<this host>, else ~/dotfiles
+      set -l root (git rev-parse --show-toplevel 2>/dev/null)
+      test -d "$root/hosts/"(hostname); or set root ~/dotfiles
+      sudo nixos-rebuild switch --file $root --attr (hostname) $argv
+    '';
     shellAbbrs = {
-      rebuild = "sudo nixos-rebuild switch --file ${config.my.dotfiles} --attr (hostname)";
       p = "pass";
       pc = "pass -c";
     };
