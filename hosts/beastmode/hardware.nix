@@ -14,6 +14,7 @@
   boot.extraModulePackages = [ ];
 
   # Filesystems and LUKS come from disko (modules/disk-layout.nix).
+  disko.devices.disk.main.content.partitions.ESP.label = lib.mkForce "boot";
 
   swapDevices = [ ];
 
