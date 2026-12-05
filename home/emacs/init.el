@@ -1,6 +1,6 @@
 ;;; -*- lexical-binding: t -*-
 
-;; init.el is symlinked into the dotfiles repo: keep Customize out of it.
+;; init.el is a read-only store copy: keep Customize out of it.
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file t)
 

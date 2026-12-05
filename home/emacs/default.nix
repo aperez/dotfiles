@@ -35,10 +35,8 @@
     startWithUserSession = "graphical";
   };
 
-  xdg.configFile."emacs/early-init.el".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.my.dotfiles}/home/emacs/early-init.el";
-  xdg.configFile."emacs/init.el".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.my.dotfiles}/home/emacs/init.el";
+  xdg.configFile."emacs/early-init.el".source = ./early-init.el;
+  xdg.configFile."emacs/init.el".source = ./init.el;
 
   xdg.configFile."emacs/${host}-early.el".text = ''
     ;;; -*- lexical-binding: t -*-
