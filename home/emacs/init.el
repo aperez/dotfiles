@@ -88,6 +88,7 @@
   :hook ((nix-ts-mode rust-ts-mode) . eglot-ensure)
   :bind (:map eglot-mode-map ("C-c f" . eglot-format-buffer))
   :config
+  (add-hook 'before-save-hook (lambda () (when (eglot-managed-p) (eglot-format-buffer))))
   (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
   ;; Option completion only in repos with hosts/<this host> (run at project root)
   (setq-default eglot-workspace-configuration
