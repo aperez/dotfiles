@@ -28,6 +28,7 @@
 
   xdg.userDirs = {
     enable = true;
+    documents = "${config.home.homeDirectory}/documents";
     download = "${config.home.homeDirectory}/downloads";
   };
 
