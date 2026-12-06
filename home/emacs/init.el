@@ -103,7 +103,7 @@
                                              :home-manager (:expr ,(concat host ".options.home-manager.users.type.getSubOptions []"))))))
                       `(:nixd (:formatting ,fmt)))))))
 
-(load-theme 'base16-default-dark t)
+(load-theme 'base16-0x96f t)
 
 (load (expand-file-name (system-name) user-emacs-directory) t)
 

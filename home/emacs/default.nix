@@ -12,7 +12,7 @@
       # Only build the one theme init.el loads, not all 364.
       base16-theme = super.base16-theme.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
-          find build -name 'base16-*-theme.el' ! -name 'base16-default-dark-theme.el' -delete
+          find build -name 'base16-*-theme.el' ! -name 'base16-0x96f-theme.el' -delete
         '';
       });
     };
