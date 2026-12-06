@@ -85,7 +85,7 @@
   :mode "\\.md\\'")
 
 (use-package eglot
-  :hook (nix-ts-mode . eglot-ensure)
+  :hook ((nix-ts-mode rust-ts-mode) . eglot-ensure)
   :bind (:map eglot-mode-map ("C-c f" . eglot-format-buffer))
   :config
   (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
