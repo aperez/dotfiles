@@ -4,6 +4,7 @@ NixOS + home-manager, no flakes. Sources are pinned with [npins](https://github.
 
 ```
 default.nix          entry point: one attribute per host
+justfile             rebuild, update and install recipes (`just` lists them)
 npins/               pinned nixpkgs (nixos-unstable), home-manager, nixos-hardware, disko
 modules/             option modules imported by both NixOS and home-manager
 hosts/common.nix     system config shared by all hosts
@@ -17,20 +18,21 @@ Disk layout lives in `modules/disk-layout.nix` ([disko](https://github.com/nix-c
 From a NixOS unstable ISO:
 
 ```
-nix-shell -p git
+nix-shell -p git just
 git clone https://github.com/aperez/dotfiles && cd dotfiles
 # new host only: add hosts/<host>/ and an entry in default.nix, then
-sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/<host>/hardware.nix
-nix-build -A <host>.config.system.build.diskoScript && sudo ./result   # wipes the disk
-sudo nixos-install --file . --attr <host>
-sudo nixos-enter --root /mnt -c 'passwd aperez'
+just hardware <host>    # writes hosts/<host>/hardware.nix
+just partition <host>   # wipes the disk; check lsblk first
+just install <host>
 ```
+
+These recipes refuse to run outside the installer ISO.
 
 ## Usage
 
 ```
-sudo nixos-rebuild switch --file . --attr $(hostname)   # fish function: rebuild
-npins update                                            # bump pins, then commit sources.json
+just rebuild   # switch to this host's config
+just update    # bump pins, then commit sources.json
 ```
 
 ## Per-project environments
