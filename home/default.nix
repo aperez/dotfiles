@@ -52,6 +52,7 @@
 
   programs.git = {
     enable = true;
+    ignores = [ ".direnv/" ];
     settings = {
       user.name = config.my.fullName;
       user.email = config.my.email;
