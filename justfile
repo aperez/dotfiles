@@ -19,8 +19,8 @@ live-iso:
         exit 1
     fi
 
-# Write hosts/<target>/hardware.nix for this machine (new hosts)
-hardware target: live-iso
+# Write hosts/<target>/hardware.nix for this machine
+hardware target:
     sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/{{target}}/hardware.nix
 
 # WIPE the disk and partition it for <target>

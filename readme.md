@@ -26,7 +26,7 @@ just partition <host>   # wipes the disk; check lsblk first
 just install <host>
 ```
 
-These recipes refuse to run outside the installer ISO.
+`partition` and `install` refuse to run outside the installer ISO.
 
 ## Usage
 
