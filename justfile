@@ -29,5 +29,5 @@ partition target: live-iso
 
 # Install <target> onto /mnt
 install target: live-iso
-    sudo nixos-install --file . --attr {{target}}
+    sudo nixos-install --no-root-passwd --file . --attr {{target}}
     sudo nixos-enter --root /mnt -c 'passwd aperez'
