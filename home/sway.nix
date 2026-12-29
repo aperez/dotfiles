@@ -47,7 +47,7 @@ in
     config = {
       modifier = mod;
       terminal = "ghostty";
-      menu = "wmenu-run";
+      menu = "${lib.getExe pkgs.j4-dmenu-desktop} --no-generic --display-binary-base --term=ghostty --dmenu='${pkgs.wmenu}/bin/wmenu -i'";
       defaultWorkspace = "workspace number 1";
       fonts = {
         names = [ config.my.font.name ];
