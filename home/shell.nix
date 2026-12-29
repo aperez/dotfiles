@@ -45,6 +45,10 @@ in
   programs.eza.enable = true;
   programs.ripgrep.enable = true;
   programs.htop.enable = true;
+  xdg.desktopEntries.htop = {
+    name = "Htop";
+    noDisplay = true;
+  };
   programs.jq.enable = true;
   programs.zoxide.enable = true;
 
