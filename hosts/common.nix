@@ -34,6 +34,7 @@ in
   # Nix: no channels, <nixpkgs> is the same pinned nixpkgs the system uses.
   nix.channel.enable = false;
   nix.nixPath = [ "nixpkgs=${sources.nixpkgs}" ];
+  nixpkgs.flake.source = sources.nixpkgs;
   nix.gc = {
     automatic = true;
     dates = "weekly";
