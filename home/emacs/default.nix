@@ -35,6 +35,16 @@
     startWithUserSession = "graphical";
   };
 
+  xdg.desktopEntries.emacs = {
+    name = "Emacs";
+    noDisplay = true;
+  };
+  xdg.desktopEntries.emacsclient = {
+    name = "Emacs";
+    exec = "emacsclient --create-frame --alternate-editor= %F";
+    mimeType = [ "text/plain" ];
+  };
+
   xdg.configFile."emacs/early-init.el".source = ./early-init.el;
   xdg.configFile."emacs/init.el".source = ./init.el;
 
