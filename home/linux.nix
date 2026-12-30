@@ -7,8 +7,10 @@
 
   xdg.userDirs = {
     enable = true;
+    desktop = "${config.home.homeDirectory}/desktop";
     documents = "${config.home.homeDirectory}/documents";
     download = "${config.home.homeDirectory}/downloads";
+    projects = "${config.home.homeDirectory}/projects";
   };
 
   gtk = {
