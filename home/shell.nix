@@ -18,12 +18,6 @@ in
   programs.fish = {
     enable = true;
     interactiveShellInit = "set fish_greeting";
-    # TTY login: start sway on tty1 only, other TTYs stay plain shells.
-    loginShellInit = ''
-      if test -z "$WAYLAND_DISPLAY"; and test (tty) = /dev/tty1
-          exec sway
-      end
-    '';
     shellAliases = {
       cat = "bat";
       ls = "eza --group-directories-first";
@@ -45,10 +39,6 @@ in
   programs.eza.enable = true;
   programs.ripgrep.enable = true;
   programs.htop.enable = true;
-  xdg.desktopEntries.htop = {
-    name = "Htop";
-    noDisplay = true;
-  };
   programs.jq.enable = true;
   programs.zoxide.enable = true;
 

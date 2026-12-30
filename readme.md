@@ -9,7 +9,7 @@ npins/               pinned nixpkgs (nixos-unstable), home-manager, nixos-hardwa
 modules/             option modules imported by both NixOS and home-manager
 hosts/common.nix     system config shared by all hosts
 hosts/<host>/        default.nix (system), home.nix (user), hardware.nix
-home/                home-manager config shared by all hosts
+home/                home-manager config shared by all hosts; linux.nix is the Linux desktop
 ```
 
 ## Installing

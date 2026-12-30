@@ -67,6 +67,7 @@ in
     extraSpecialArgs = { inherit host; };
     users.${config.my.user}.imports = [
       ../home
+      ../home/linux.nix
       ./${host}/home.nix
     ];
   };

@@ -6,7 +6,6 @@
     ../modules/identity.nix
     ../modules/preferences.nix
     ./shell.nix
-    ./sway.nix
     ./emacs
   ];
 
@@ -17,37 +16,12 @@
     nixfmt
     npins
     noto-fonts-cjk-sans
-    pavucontrol
     spotify
   ];
 
   fonts.fontconfig = {
     enable = true;
     defaultFonts.monospace = [ config.my.font.name ];
-  };
-
-  xdg.userDirs = {
-    enable = true;
-    documents = "${config.home.homeDirectory}/documents";
-    download = "${config.home.homeDirectory}/downloads";
-  };
-
-  gtk = {
-    enable = true;
-    colorScheme = "dark";
-    iconTheme = {
-      package = pkgs.adwaita-icon-theme;
-      name = "Adwaita";
-    };
-  };
-
-  home.pointerCursor = {
-    enable = true;
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
-    size = 24;
-    gtk.enable = true;
-    sway.enable = true;
   };
 
   programs.git = {
@@ -68,10 +42,7 @@
   services.ssh-agent.enable = true;
 
   programs.gpg.enable = true;
-  services.gpg-agent = {
-    enable = true;
-    pinentry.package = pkgs.pinentry-gnome3; # needs gcr, see hosts/common.nix
-  };
+  services.gpg-agent.enable = true;
   programs.password-store.enable = true;
 
   programs.ghostty = {
@@ -85,8 +56,6 @@
         "-liga"
         "-dlig"
       ];
-      # Tiling WM: no client-side title bar
-      window-decoration = "none";
       window-inherit-working-directory = false;
     };
   };

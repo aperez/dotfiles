@@ -1,13 +1,11 @@
 {
   config,
   host,
-  pkgs,
   ...
 }:
 {
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-pgtk;
     overrides = _self: super: {
       # Only build the one theme init.el loads, not all 364.
       base16-theme = super.base16-theme.overrideAttrs (old: {
@@ -30,20 +28,7 @@
     ];
   };
 
-  services.emacs = {
-    enable = true;
-    startWithUserSession = "graphical";
-  };
-
-  xdg.desktopEntries.emacs = {
-    name = "Emacs";
-    noDisplay = true;
-  };
-  xdg.desktopEntries.emacsclient = {
-    name = "Emacs";
-    exec = "emacsclient --create-frame --alternate-editor= %F";
-    mimeType = [ "text/plain" ];
-  };
+  services.emacs.enable = true;
 
   xdg.configFile."emacs/early-init.el".source = ./early-init.el;
   xdg.configFile."emacs/init.el".source = ./init.el;
