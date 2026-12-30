@@ -1,5 +1,10 @@
 # Linux desktop: sway and everything that only makes sense next to it.
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [ ./sway.nix ];
 
@@ -7,11 +12,10 @@
 
   xdg.userDirs = {
     enable = true;
-    desktop = "${config.home.homeDirectory}/desktop";
-    documents = "${config.home.homeDirectory}/documents";
-    download = "${config.home.homeDirectory}/downloads";
-    projects = "${config.home.homeDirectory}/projects";
-  };
+  }
+  // lib.genAttrs [ "desktop" "documents" "download" "projects" ] (
+    dir: "${config.home.homeDirectory}/${dir}"
+  );
 
   gtk = {
     enable = true;
